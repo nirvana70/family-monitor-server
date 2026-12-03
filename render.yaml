@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: family-monitor
+    runtime: python
+    plan: free
+    healthCheckPath: /api/ping
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --host 0.0.0.0 --port $PORT --auth-dashboard
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: BEACON_TOKEN
+        sync: false
+      - key: BEACON_AUTH_DASHBOARD
+        value: "1"
